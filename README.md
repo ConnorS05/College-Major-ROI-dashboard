@@ -2,20 +2,26 @@
 
 An interactive GitHub Pages dashboard based on the supplied college-major ROI dataset (30,000 graduate records; 18 original fields).
 
-## Dashboard
+## Live dashboard
+
+https://connors05.github.io/College-Major-ROI-dashboard/
+
+## Dashboard files
 
 - `index.html` — six-tab interactive dashboard: Overview, STEM ROI, Business ROI, Affordability, Graduation Success, and Location & Institution Tier.
-- `data.json` — compact pre-aggregated metrics from the source dataset. The dashboard charts update when you switch tabs and change the STEM/Business chart metric between net ROI and 10-year earnings.
+- `data.json` — compact pre-aggregated metrics from the supplied source dataset.
+- `.github/workflows/deploy-pages.yml` — automatically configures and deploys the site to GitHub Pages whenever `main` is updated.
 
-## Enable GitHub Pages
+## Deployment setup
 
-1. Open this repository's **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select branch `main` and folder `/ (root)`, then save.
-4. The dashboard URL should be:
-   https://connors05.github.io/College-Major-ROI-dashboard/
+The repository is public and the GitHub Actions workflow has been added. The first deployment completed successfully.
 
-The repository is private at present. GitHub Pages publishing from a private repository depends on the GitHub plan and Pages permissions. Make the repository public or enable a supported private Pages configuration if GitHub does not allow deployment.
+To check or manage publishing:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, confirm the source is **GitHub Actions**. Do not choose **Deploy from a branch**; this repository uses the workflow.
+3. Open the **Actions** tab and select **Deploy College Major ROI Dashboard** to see the latest deployment run. A green check means the workflow completed successfully.
+4. Open the live dashboard at https://connors05.github.io/College-Major-ROI-dashboard/. If you just enabled Pages or pushed a new update, allow GitHub Pages a short time to propagate, then hard-refresh the page.
 
 ## Metrics and caveats
 
@@ -25,4 +31,4 @@ The repository is private at present. GitHub Pages publishing from a private rep
 - The source includes broad region labels but no city, state, or coordinates, so the region view is a comparison chart rather than a geographic map.
 - Institution analysis is by institution tier; no individual college names are provided.
 - Accounting is not listed as a major in the source dataset and is therefore not ranked.
-- The updated 16-slide PowerPoint is delivered separately in this conversation; this text-file publishing integration cannot upload the binary `.pptx` file directly.
+- The 16-slide revised PowerPoint is available as a separate download in the ChatGPT conversation; this GitHub text-file transfer workflow cannot upload the binary `.pptx` file directly.

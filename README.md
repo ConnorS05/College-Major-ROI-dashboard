@@ -1,34 +1,37 @@
 # College Major ROI Dashboard
 
-An interactive GitHub Pages dashboard based on the supplied college-major ROI dataset (30,000 graduate records; 18 original fields).
+An interactive dashboard built from the supplied college-major ROI CSV (30,000 graduate records and 18 source fields).
 
-## Live dashboard
+## Live site
 
 https://connors05.github.io/College-Major-ROI-dashboard/
 
-## Dashboard files
+## Main files
 
-- `index.html` — six-tab interactive dashboard: Overview, STEM ROI, Business ROI, Affordability, Graduation Success, and Location & Institution Tier.
-- `data.json` — compact pre-aggregated metrics from the supplied source dataset.
-- `.github/workflows/deploy-pages.yml` — automatically configures and deploys the site to GitHub Pages whenever `main` is updated.
+- `index.html` — dashboard layout and six interactive tabs.
+- `app.js` — independent chart-rendering and interaction logic, including all 13 charts and metric selectors.
+- `data.json` — aggregate metrics freshly calculated from the original CSV. Includes all seven major categories, STEM and Business majors, institution tiers, regions, graduation groups, and internship groups.
+- `.github/workflows/deploy-pages.yml` — deploys the site automatically with GitHub Pages when `main` changes.
 
-## Deployment setup
+## Dashboard sections
 
-The repository is public and the GitHub Actions workflow has been added. The first deployment completed successfully.
+1. Overview: study-area ROI and earnings, with Business vs. STEM KPIs.
+2. STEM ROI: major comparisons and selectable ROI, earnings, cost, debt, and ROI percentage metrics.
+3. Business ROI: major comparisons and the same selectable metrics.
+4. Affordability: selectable institution-tier chart, interactive cost-vs-ROI scatter plot, and tier detail table.
+5. Graduation & internships: graduation split, internship outcome, GPA by internship, ROI/outcome by graduation timing, with outcome selectors.
+6. Location & tier: region and institution-tier charts with independent metric selectors and regional table.
 
-To check or manage publishing:
+## Deployment
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, confirm the source is **GitHub Actions**. Do not choose **Deploy from a branch**; this repository uses the workflow.
-3. Open the **Actions** tab and select **Deploy College Major ROI Dashboard** to see the latest deployment run. A green check means the workflow completed successfully.
-4. Open the live dashboard at https://connors05.github.io/College-Major-ROI-dashboard/. If you just enabled Pages or pushed a new update, allow GitHub Pages a short time to propagate, then hard-refresh the page.
+The repository uses GitHub Actions as its Pages publishing source. Check **Settings → Pages** and confirm the source is **GitHub Actions**. A successful run appears under **Actions → Deploy College Major ROI Dashboard**.
 
-## Metrics and caveats
+Live URL: https://connors05.github.io/College-Major-ROI-dashboard/
 
-- Net ROI, net cost, debt, and 10-year earnings use the dataset's corresponding precomputed fields and are presented as averages.
-- STEM and Business comparisons are limited to the majors represented in the source data.
-- Internship and graduation comparisons are descriptive; the observational dataset does not establish causation.
-- The source includes broad region labels but no city, state, or coordinates, so the region view is a comparison chart rather than a geographic map.
-- Institution analysis is by institution tier; no individual college names are provided.
-- Accounting is not listed as a major in the source dataset and is therefore not ranked.
-- The 16-slide revised PowerPoint is available as a separate download in the ChatGPT conversation; this GitHub text-file transfer workflow cannot upload the binary `.pptx` file directly.
+## Data notes
+
+- Values are descriptive averages and rates from the supplied dataset, using its precomputed ROI, cost, debt, and earnings fields.
+- Internships and graduation are associations in observational data, not proof of causation.
+- The dataset contains broad regions but no state/city coordinates, so the Location tab compares regions rather than drawing a map.
+- Institution results are grouped by tier; no individual institution names are supplied.
+- Accounting is not present as a major in the source dataset and is not ranked.
